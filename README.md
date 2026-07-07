@@ -61,3 +61,8 @@ Delivery stories for this app should be tracked in the dedicated project board:
 The original hub coordination epic is:
 
 - `https://github.com/radhikari89/codex-demo/issues/78`
+
+## Architecture Notes
+
+- [ADR-0001: Identity App MVP Architecture](docs/architecture/decisions/ADR-0001-identity-app-mvp-architecture.md)
+- [Hub Extraction Plan](docs/architecture/planning/hub-extraction-plan.md)
