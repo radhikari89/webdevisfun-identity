@@ -32,6 +32,14 @@ Recommended app-local identity fields:
 - optional local user id
 - optional app-specific role, preferences, and resource ownership
 
+## Agent Workflow Notes
+
+- [AI Agent Workflow](docs/ai-agents/README.md)
+- [Golden Rules](docs/ai-agents/golden-rules.md)
+- [Branch Naming](docs/ai-agents/branch-naming.md)
+- [Multi-Agent Coordination](docs/ai-agents/multi-agent-coordination.md)
+- [Story Creation Workflow](docs/ai-agents/story-creation-workflow.md)
+
 ## Initial Local Run
 
 Runtime implementation has not started yet.
