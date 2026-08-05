@@ -1,0 +1,76 @@
+name: Story or task
+description: A scoped story or task for the Shared Identity app.
+title: "[Story]: "
+labels:
+  - type:task
+body:
+  - type: input
+    id: parent_epic
+    attributes:
+      label: Parent Epic
+      description: Link the parent epic issue.
+      placeholder: "#1"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Short description of the expected outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: user_story
+    attributes:
+      label: User Story
+      description: State the user, goal, and benefit.
+      placeholder: |
+        As a signed-in user,
+        I want to view my account overview,
+        so that I can confirm my identity and app access.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Testable requirements.
+      placeholder: |
+        - [ ] Behavior is implemented.
+        - [ ] Error and empty states are handled.
+        - [ ] Verification is documented.
+    validations:
+      required: true
+  - type: textarea
+    id: technical_notes
+    attributes:
+      label: Technical Notes
+      description: Architecture, Auth0, UI, deployment, or test notes.
+  - type: dropdown
+    id: suggested_agent
+    attributes:
+      label: Suggested Agent
+      options:
+        - product_analyst
+        - solution_architect
+        - orchestrator
+        - ui_agent
+        - devops_agent
+        - qa_agent
+        - security_reviewer
+        - release_manager
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Issues or decisions that must finish first.
+      placeholder: None.
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: Commands, checks, screenshots, or manual review needed before handoff.
+    validations:
+      required: true

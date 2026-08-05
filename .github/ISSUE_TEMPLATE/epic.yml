@@ -1,0 +1,43 @@
+name: Epic
+description: A parent issue that groups related Shared Identity stories.
+title: "Epic: "
+labels:
+  - type:epic
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What outcome does this epic create?
+    validations:
+      required: true
+  - type: textarea
+    id: epic_outcome
+    attributes:
+      label: Epic Outcome
+      description: What must be true when all child issues are complete?
+      placeholder: |
+        - Runnable identity app foundation.
+        - Reviewed Auth0 account experience.
+    validations:
+      required: true
+  - type: textarea
+    id: child_issues
+    attributes:
+      label: Child Issues
+      description: List child issues as a checklist.
+      placeholder: |
+        - [ ] #123 Story title
+    validations:
+      required: true
+  - type: textarea
+    id: assumptions
+    attributes:
+      label: Assumptions
+      description: Decisions or constraints this epic relies on.
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: How will this epic be closed?
+      placeholder: The epic is complete only after child stories are merged, verified, and Project 3 is accurate.
