@@ -71,7 +71,8 @@ Browser config is public by design. Do not put client secrets, management API to
 
 ## Package And Implementation Strategy
 
-- Use Angular `20.3.x` and TypeScript `5.9.x` as the frontend baseline, matching the current hub package family.
+- Use the latest stable Angular major available at bootstrap time, with matching Angular CLI/Core versions.
+- Use the TypeScript, Node.js, and RxJS versions supported by the official Angular compatibility table for that Angular major.
 - Use `@auth0/auth0-angular` `2.9.x` for Auth0 SPA integration unless the bootstrap story finds a compatibility reason to upgrade.
 - Adapt the hub Auth0 runtime-config pattern instead of hardcoding environment values into source.
 - Use the Auth0 Angular SDK for login, callback, session state, route protection, and logout.

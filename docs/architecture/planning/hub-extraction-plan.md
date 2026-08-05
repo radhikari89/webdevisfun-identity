@@ -13,7 +13,8 @@ The goal is to reuse proven Auth0, runtime-config, routing, and testing patterns
 ## Target Architecture
 
 - Independent Angular SPA.
-- Angular `20.3.x`, TypeScript `5.9.x`, and `@auth0/auth0-angular` `2.9.x` package baseline.
+- Latest stable Angular major at bootstrap time, with matching Angular CLI/Core versions and compatible TypeScript, Node.js, and RxJS versions.
+- `@auth0/auth0-angular` package version selected during bootstrap based on compatibility with the chosen Angular major.
 - Auth0/OIDC login with authorization code plus PKCE.
 - Public runtime config for non-secret Auth0 values.
 - Protected account routes based on Auth0 session state.
