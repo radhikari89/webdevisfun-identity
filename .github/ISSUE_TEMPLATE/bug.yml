@@ -1,0 +1,56 @@
+name: Bug
+description: A defect in the Shared Identity app, docs, workflow, or deployment.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is broken or risky?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What should happen instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Steps, commands, URL, branch, or environment.
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. Observe ...
+  - type: dropdown
+    id: affected_area
+    attributes:
+      label: Affected Area
+      multiple: true
+      options:
+        - UI
+        - Auth0
+        - Runtime config
+        - Deployment
+        - Documentation
+        - Project workflow
+        - Security
+        - QA
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: security_notes
+    attributes:
+      label: Security Notes
+      description: Token, redirect, identity, data exposure, or authorization concerns.
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: How should the fix be verified?
