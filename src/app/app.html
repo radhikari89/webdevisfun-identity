@@ -1,0 +1,19 @@
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" routerLink="/" aria-label="Web Dev Is Fun Identity home">
+      <span class="brand-mark" aria-hidden="true">ID</span>
+      <span>
+        <strong>Web Dev Is Fun</strong>
+        <small>Identity</small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Overview</a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <router-outlet />
+  </main>
+</div>
