@@ -69,6 +69,37 @@ The Angular app should load environment-specific, non-secret Auth0 values at run
 
 Browser config is public by design. Do not put client secrets, management API tokens, private keys, or tenant admin credentials in the identity app.
 
+## Multi-App SSO Model
+
+The Shared Identity app should use the same Auth0 tenant or security profile as the other webdevisfun apps so users can get single sign-on across apps.
+
+SSO is created by the shared Auth0 tenant session, not by sharing one SPA client ID or one API audience.
+
+| Auth0 Concept | Meaning For This App Family |
+| --- | --- |
+| Auth0 tenant/domain | Shared identity home. This gives Auth0 one browser login session for SSO across apps. |
+| Issuer URI | Trusted token issuer derived from the tenant domain. Backends validate this value. |
+| SPA client ID | App-specific browser application registration. The Shared Identity app should have its own client ID. |
+| Audience | API/resource identifier. It says which backend API an access token is meant for, not which apps belong to the same SSO group. |
+
+Expected cross-app login behavior:
+
+1. The user signs in to one app, such as the hub.
+2. The user opens another app, such as the Shared Identity app.
+3. The second app starts its own OIDC login flow with its own Auth0 SPA client.
+4. Auth0 sees the existing tenant session.
+5. Auth0 redirects the user back to the second app without asking for credentials again, unless session policy, expiration, MFA, or consent requires it.
+
+Example configuration shape:
+
+| App | Tenant / Issuer | SPA Client ID | Audience |
+| --- | --- | --- | --- |
+| Hub | Same shared Auth0 tenant | `hub-spa-client-id` | `urn:webdevisfun:hub-api` |
+| Shared Identity | Same shared Auth0 tenant | `identity-spa-client-id` | None for UI-only MVP, or `urn:webdevisfun:identity-api` later |
+| Future app | Same shared Auth0 tenant | app-specific client ID | app-specific API audience when it has a backend |
+
+Multiple apps may request the same audience only when they intentionally call the same backend API with the same authorization boundary. The default is shared tenant/issuer for SSO, separate SPA client IDs per app, and app-specific audiences per backend API.
+
 ## Package And Implementation Strategy
 
 - Use the latest stable Angular major available at bootstrap time, with matching Angular CLI/Core versions.
