@@ -42,13 +42,20 @@ Recommended app-local identity fields:
 
 ## Initial Local Run
 
-Runtime implementation has not started yet.
+The app is bootstrapped as a strict Angular SPA.
 
-Placeholder:
+Prerequisites:
+
+- Node.js `22.22.3` or newer in the Angular-supported range.
+- npm `10.9.4` or newer.
+
+Commands:
 
 ```powershell
 npm install
-npm run start
+npm start
+npm run build
+npm run test:ci
 ```
 
 ## Initial Verification Checklist

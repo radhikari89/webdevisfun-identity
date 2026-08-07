@@ -1,0 +1,28 @@
+.not-found {
+  background: #ffffff;
+  border: 1px solid #dce5df;
+  border-radius: 0.5rem;
+  padding: 2rem;
+}
+
+.eyebrow {
+  color: #0f6b4f;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  line-height: 1;
+  margin: 0 0 1rem;
+}
+
+p {
+  color: #52645b;
+  margin: 0 0 1.5rem;
+}
+
+a {
+  color: #0f6b4f;
+  font-weight: 700;
+}
