@@ -1,0 +1,27 @@
+{
+  "app": {
+    "publicUrl": "https://identity.webdevisfun.com",
+    "environmentName": "prod"
+  },
+  "auth0": {
+    "domain": "replace-with-prod-auth0-domain",
+    "clientId": "replace-with-prod-identity-spa-client-id",
+    "audience": "",
+    "redirectUri": "https://identity.webdevisfun.com/callback",
+    "logoutReturnTo": "https://identity.webdevisfun.com"
+  },
+  "routes": {
+    "homePath": "/",
+    "loginCallbackPath": "/callback",
+    "postLogoutPath": "/"
+  },
+  "connectedApps": [
+    {
+      "id": "hub-prod",
+      "name": "Main Hub",
+      "description": "Web Dev Is Fun prototype hub.",
+      "url": "https://webdevisfun.com",
+      "enabled": true
+    }
+  ]
+}

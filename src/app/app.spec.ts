@@ -1,12 +1,39 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { App } from './app';
+import { RUNTIME_CONFIG, RuntimeConfig } from './config/runtime-config';
+
+const testRuntimeConfig: RuntimeConfig = {
+  app: {
+    publicUrl: 'http://localhost:4200',
+    environmentName: 'test',
+  },
+  auth0: {
+    domain: 'test.auth0.com',
+    clientId: 'test-client-id',
+    audience: 'urn:webdevisfun:identity-api',
+    redirectUri: 'http://localhost:4200/callback',
+    logoutReturnTo: 'http://localhost:4200',
+  },
+  routes: {
+    homePath: '/',
+    loginCallbackPath: '/callback',
+    postLogoutPath: '/',
+  },
+  connectedApps: [],
+};
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter([])],
+      providers: [
+        provideRouter([]),
+        {
+          provide: RUNTIME_CONFIG,
+          useValue: testRuntimeConfig,
+        },
+      ],
     }).compileComponents();
   });
 

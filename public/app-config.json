@@ -1,0 +1,27 @@
+{
+  "app": {
+    "publicUrl": "http://localhost:4200",
+    "environmentName": "local"
+  },
+  "auth0": {
+    "domain": "replace-with-auth0-domain",
+    "clientId": "replace-with-identity-spa-client-id",
+    "audience": "",
+    "redirectUri": "http://localhost:4200/callback",
+    "logoutReturnTo": "http://localhost:4200"
+  },
+  "routes": {
+    "homePath": "/",
+    "loginCallbackPath": "/callback",
+    "postLogoutPath": "/"
+  },
+  "connectedApps": [
+    {
+      "id": "hub-local",
+      "name": "Main Hub",
+      "description": "Local Web Dev Is Fun prototype hub.",
+      "url": "http://localhost:4200",
+      "enabled": true
+    }
+  ]
+}

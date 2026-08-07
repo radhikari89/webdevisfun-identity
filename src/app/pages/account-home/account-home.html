@@ -22,3 +22,45 @@
     <strong>Shared tenant session</strong>
   </article>
 </section>
+
+@if (runtimeConfig.loadError) {
+  <section class="config-alert" aria-labelledby="config-alert-title">
+    <h2 id="config-alert-title">Runtime configuration needs attention</h2>
+    <p>{{ runtimeConfig.loadError }}</p>
+  </section>
+} @else {
+  <section class="config-summary" aria-labelledby="config-summary-title">
+    <h2 id="config-summary-title">Runtime configuration</h2>
+    <dl>
+      <div>
+        <dt>Environment</dt>
+        <dd>{{ runtimeConfig.app.environmentName }}</dd>
+      </div>
+      <div>
+        <dt>Auth0 domain</dt>
+        <dd>{{ runtimeConfig.auth0.domain }}</dd>
+      </div>
+      <div>
+        <dt>Application URL</dt>
+        <dd>{{ runtimeConfig.app.publicUrl }}</dd>
+      </div>
+    </dl>
+  </section>
+}
+
+<section class="connected-apps" aria-labelledby="connected-apps-title">
+  <h2 id="connected-apps-title">Connected apps</h2>
+
+  @if (enabledConnectedApps().length === 0) {
+    <p class="empty-state">No connected apps are configured for this environment.</p>
+  } @else {
+    <div class="app-list">
+      @for (connectedApp of enabledConnectedApps(); track connectedApp.id) {
+        <a [href]="connectedApp.url" rel="noopener">
+          <span>{{ connectedApp.name }}</span>
+          <small>{{ connectedApp.description }}</small>
+        </a>
+      }
+    </div>
+  }
+</section>
