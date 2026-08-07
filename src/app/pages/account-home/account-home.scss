@@ -62,12 +62,83 @@ strong {
   font-size: 1.05rem;
 }
 
+.config-alert,
+.config-summary,
+.connected-apps {
+  background: #ffffff;
+  border: 1px solid #dce5df;
+  border-radius: 0.5rem;
+  margin-top: 1rem;
+  padding: 1.5rem;
+}
+
+.config-alert {
+  border-color: #d89f63;
+  background: #fff8ef;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 0 0 1rem;
+}
+
+dl {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+
+dt {
+  color: #52645b;
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem;
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.empty-state {
+  color: #52645b;
+  margin: 0;
+}
+
+.app-list {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.app-list a {
+  border: 1px solid #dce5df;
+  border-radius: 0.5rem;
+  color: inherit;
+  display: block;
+  padding: 1rem;
+  text-decoration: none;
+}
+
+.app-list a:hover {
+  border-color: #0f6b4f;
+}
+
+.app-list small {
+  color: #52645b;
+  display: block;
+  line-height: 1.5;
+  margin-top: 0.35rem;
+}
+
 @media (max-width: 760px) {
   .hero {
     padding: 2rem;
   }
 
-  .status-grid {
+  .status-grid,
+  dl,
+  .app-list {
     grid-template-columns: 1fr;
   }
 }

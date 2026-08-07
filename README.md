@@ -58,6 +58,32 @@ npm run build
 npm run test:ci
 ```
 
+## Runtime Configuration
+
+The Angular app loads non-secret runtime values from `public/app-config.json` before bootstrap. This keeps one build artifact portable across local and deployed environments.
+
+Source examples:
+
+- `public/app-config.local.json`
+- `public/app-config.prod.json`
+
+Active local file:
+
+- `public/app-config.json`
+
+Runtime config includes:
+
+- Auth0 domain
+- Identity SPA client ID
+- API audience when this app has a backend
+- callback and logout URLs
+- public app URL
+- connected app launcher entries
+
+These values are public browser configuration. Do not put Auth0 client secrets, management API tokens, private keys, tenant admin credentials, or AWS credentials in these files.
+
+Placeholder values that start with `replace-with-` are treated as missing and shown in the app as a runtime configuration warning.
+
 ## Initial Verification Checklist
 
 - [ ] Auth0 remains the login authority.

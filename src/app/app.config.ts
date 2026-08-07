@@ -2,10 +2,15 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
+import { RUNTIME_CONFIG, RuntimeConfig } from './config/runtime-config';
 
-export const appConfig: ApplicationConfig = {
+export const appConfig = (runtimeConfig: RuntimeConfig): ApplicationConfig => ({
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes)
-  ]
-};
+    provideRouter(routes),
+    {
+      provide: RUNTIME_CONFIG,
+      useValue: runtimeConfig,
+    },
+  ],
+});
